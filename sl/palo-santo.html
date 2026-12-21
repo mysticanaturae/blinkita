@@ -1,679 +1,149 @@
-<!doctype html><html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premium Palo Santo — BLINKITA SHOP</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/portal.css"><link rel="stylesheet" href="../css/palo-santo.css"><style>
-
-/* ============================================================
-   BLINKITA PALO SANTO V4.6
-   ORANGE × NATURAL GREEN
-   ============================================================ */
-
-.palo-media-section,
-.palo-collection-section,
-.palo-video-section,
-.palo-instructions-section,
-.palo-zoom-section {
-    width: min(1200px, 92%);
-    margin: 110px auto;
-}
-
-.palo-section-heading {
-    max-width: 760px;
-    margin: 0 auto 45px;
-    text-align: center;
-}
-
-.palo-section-heading .eyebrow,
-.palo-video-copy .eyebrow,
-.palo-zoom-copy .eyebrow {
-    color: #b85a18;
-    letter-spacing: .18em;
-    font-size: .75rem;
-    font-weight: 700;
-}
-
-.palo-section-heading h2,
-.palo-video-copy h2,
-.palo-zoom-copy h2 {
-    color: #244c32;
-    font-size: clamp(2rem, 4vw, 4rem);
-    line-height: 1.05;
-    margin: 14px 0 20px;
-}
-
-.palo-section-heading p,
-.palo-video-copy p,
-.palo-zoom-copy p {
-    color: #536052;
-    line-height: 1.8;
-}
-
-.palo-wood-gallery {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    gap: 20px;
-}
-
-.palo-image-card {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 26px;
-    background: #ead9b9;
-    box-shadow: 0 20px 60px rgba(40, 60, 35, .14);
-}
-
-.palo-image-card.palo-image-large {
-    grid-row: span 2;
-}
-
-.palo-image-card img {
-    width: 100%;
-    height: 100%;
-    min-height: 280px;
-    object-fit: cover;
-    display: block;
-    transition: transform .7s ease;
-}
-
-.palo-image-card:hover img {
-    transform: scale(1.035);
-}
-
-.palo-product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.palo-product-card {
-    background: linear-gradient(145deg, #f4ead6, #e2ead8);
-    border: 1px solid rgba(53, 89, 56, .14);
-    border-radius: 28px;
-    overflow: hidden;
-    box-shadow: 0 18px 50px rgba(40, 60, 35, .12);
-}
-
-.palo-product-card img {
-    width: 100%;
-    height: 310px;
-    object-fit: contain;
-    background: #f7f0e2;
-    display: block;
-}
-
-.palo-product-card h3,
-.palo-product-card p {
-    margin-left: 24px;
-    margin-right: 24px;
-}
-
-.palo-product-card h3 {
-    color: #244c32;
-    margin-top: 24px;
-}
-
-.palo-product-card p {
-    color: #5b6258;
-    line-height: 1.7;
-    margin-bottom: 28px;
-}
-
-.palo-video-section {
-    display: grid;
-    grid-template-columns: .75fr 1.25fr;
-    align-items: center;
-    gap: 55px;
-    padding: 65px;
-    border-radius: 35px;
-    background:
-        radial-gradient(circle at 80% 20%, rgba(226, 109, 32, .22), transparent 35%),
-        linear-gradient(135deg, #e7eadb, #f4dfc4);
-}
-
-.palo-video-frame {
-    border-radius: 25px;
-    overflow: hidden;
-    background: #17271c;
-    box-shadow: 0 25px 70px rgba(30, 50, 30, .2);
-}
-
-.palo-video-frame video {
-    width: 100%;
-    display: block;
-    max-height: 620px;
-}
-
-.palo-video-secondary {
-    background:
-        radial-gradient(circle at 20% 30%, rgba(66, 108, 68, .22), transparent 35%),
-        linear-gradient(135deg, #edf0df, #f1d4b9);
-}
-
-.palo-instructions-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.palo-instructions-grid img {
-    width: 100%;
-    display: block;
-    border-radius: 25px;
-    background: white;
-    box-shadow: 0 18px 55px rgba(40, 60, 35, .12);
-}
-
-.palo-zoom-section {
-    display: grid;
-    grid-template-columns: .8fr 1.2fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.palo-zoom-button {
-    position: relative;
-    padding: 0;
-    border: 0;
-    border-radius: 30px;
-    overflow: hidden;
-    cursor: pointer;
-    background: #1e3826;
-    box-shadow: 0 25px 70px rgba(35, 65, 40, .2);
-}
-
-.palo-zoom-button img {
-    width: 100%;
-    height: 500px;
-    object-fit: cover;
-    display: block;
-    transition: transform .6s ease;
-}
-
-.palo-zoom-button:hover img {
-    transform: scale(1.04);
-}
-
-.palo-zoom-button span {
-    position: absolute;
-    left: 25px;
-    bottom: 25px;
-    padding: 12px 18px;
-    border-radius: 999px;
-    background: rgba(255, 246, 225, .92);
-    color: #244c32;
-    font-size: .75rem;
-    letter-spacing: .12em;
-    font-weight: 700;
-}
-
-.palo-zoom-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-    background: rgba(12, 25, 16, .92);
-}
-
-.palo-zoom-modal.active {
-    display: flex;
-}
-
-.palo-zoom-modal img {
-    max-width: min(1100px, 94vw);
-    max-height: 88vh;
-    object-fit: contain;
-    border-radius: 20px;
-    box-shadow: 0 30px 100px rgba(0, 0, 0, .4);
-}
-
-.palo-zoom-close {
-    position: absolute;
-    top: 25px;
-    right: 30px;
-    border: 0;
-    background: transparent;
-    color: white;
-    font-size: 3rem;
-    cursor: pointer;
-    line-height: 1;
-}
-
-@media (max-width: 800px) {
-
-    .palo-wood-gallery,
-    .palo-product-grid,
-    .palo-video-section,
-    .palo-instructions-grid,
-    .palo-zoom-section {
-        grid-template-columns: 1fr;
-    }
-
-    .palo-image-card.palo-image-large {
-        grid-row: auto;
-    }
-
-    .palo-video-section {
-        padding: 30px;
-    }
-
-    .palo-zoom-button img {
-        height: 380px;
-    }
-}
-
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palo Santo – sveti les in eterično olje | BLINKITA</title>
+<meta name="description" content="Odkrij BLINKITA Premium Palo Santo: izbran sveti les iz Peruja, 100 % eterično olje in osebni ritualni vodnik.">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+<style>
+:root{--night:#101b19;--deep:#172b25;--gold:#d9bd7b;--cream:#f3ead7;--muted:#d7cfbc}
+body.palo-page{margin:0;background:var(--night);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+.palo-page .site-header{background:rgba(12,24,22,.9);color:var(--cream);border-bottom:1px solid rgba(217,189,123,.2)}
+.palo-page .site-header a{color:var(--cream)}
+.palo-page main{overflow:hidden}
+.palo-kicker{font:700 .68rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.palo-hero{min-height:88vh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw;padding:8vw 7vw;background:radial-gradient(ellipse at 78% 45%,rgba(196,130,65,.22),transparent 38%),linear-gradient(125deg,#101b19,#1b3028 58%,#17211c)}
+.palo-hero h1{font-size:clamp(4.5rem,11vw,10rem);line-height:.82;font-weight:400;letter-spacing:-.07em;margin:1.2rem 0;color:#f7eedc}
+.palo-hero h1 em{display:block;color:var(--gold);font-size:.48em;letter-spacing:.02em;margin-top:1.2rem}
+.palo-hero .lead{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.35;max-width:690px;color:#f4e9d2}
+.palo-hero p:not(.lead){max-width:650px;line-height:1.85;color:var(--muted);font-size:1.02rem}
+.palo-hero-art{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.palo-hero-art:before{content:"";position:absolute;width:min(38vw,500px);aspect-ratio:1;border:1px solid rgba(217,189,123,.5);border-radius:50%;box-shadow:0 0 0 22px rgba(217,189,123,.035),0 0 0 60px rgba(217,189,123,.025)}
+.palo-hero-art img{position:relative;width:min(100%,570px);max-height:660px;object-fit:contain;filter:drop-shadow(0 35px 55px rgba(0,0,0,.45));mix-blend-mode:screen}
+.palo-button{display:inline-flex;align-items:center;justify-content:center;padding:17px 28px;border-radius:999px;background:linear-gradient(135deg,#e8d39d,#b38a4b);color:#1b211b!important;text-decoration:none;font:700 .72rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 15px 45px rgba(0,0,0,.25);transition:.25s}
+.palo-button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+.palo-proof{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:2rem;color:#d6c9ad;font: .68rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.palo-proof span:before{content:"✦";color:var(--gold);margin-right:.55rem}
+.palo-section{padding:clamp(4rem,8vw,8rem) 7vw}
+.palo-intro{max-width:920px;margin:auto;text-align:center}
+.palo-intro h2,.palo-split h2,.palo-ritual h2,.palo-origin h2{font-size:clamp(2.5rem,5vw,5rem);font-weight:400;line-height:1.02;margin:1rem 0 1.5rem}
+.palo-intro p,.palo-split p,.palo-ritual p,.palo-origin p{font-size:1.06rem;line-height:1.9;color:var(--muted)}
+.palo-gallery{display:grid;grid-template-columns:1.3fr .85fr .85fr;gap:14px;margin-top:3rem}
+.palo-gallery img{width:100%;height:390px;object-fit:cover;border-radius:4px;filter:saturate(.82)}
+.palo-gallery img:first-child{height:500px}
+.palo-story{background:#e9dfc9;color:#23352c}
+.palo-story .palo-kicker{color:#8c6735}
+.palo-split{display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.palo-split h2{color:#20362b}
+.palo-split p{color:#4f5c50}
+.palo-split img{width:100%;max-height:620px;object-fit:cover;border-radius:3px;box-shadow:0 25px 65px rgba(34,40,29,.16)}
+.palo-values{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(32,54,43,.2);margin-top:3rem}
+.palo-values article{padding:2rem;background:#efe7d5}
+.palo-values b{font:700 .68rem Arial,sans-serif;letter-spacing:.14em;color:#9a6c36}
+.palo-values p{font-size:.95rem;line-height:1.7;color:#4f5c50}
+.palo-ritual{background:radial-gradient(ellipse at 50% 0%,rgba(182,132,72,.16),transparent 50%),#14241f;text-align:center}
+.palo-ritual>p{max-width:760px;margin:0 auto 2rem}
+.palo-products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:3rem;text-align:left}
+.palo-product{border:1px solid rgba(217,189,123,.22);background:rgba(255,255,255,.035);padding:1rem 1rem 1.8rem}
+.palo-product img{width:100%;height:300px;object-fit:contain;background:#f0e8d9}
+.palo-product h3{font-size:1.35rem;font-weight:400;color:#f0d9a6;margin:1.3rem .5rem .5rem}
+.palo-product p{font-size:.94rem;line-height:1.7;margin:0 .5rem;color:var(--muted)}
+.palo-offer{padding:clamp(4rem,8vw,7rem) 7vw;background:radial-gradient(ellipse at 50% 0%,rgba(207,170,97,.18),transparent 48%),linear-gradient(145deg,#241d15,#101714);border-top:1px solid rgba(217,189,123,.3);border-bottom:1px solid rgba(217,189,123,.3)}
+.palo-offer-inner{max-width:1100px;margin:auto;text-align:center}
+.palo-offer h2{font-size:clamp(3rem,7vw,6rem);line-height:.95;font-weight:400;color:#f0d79d;margin:1rem 0}
+.palo-offer-lead{font-size:1.25rem;color:#e5dac4;line-height:1.7}
+.palo-price{display:inline-block;margin:2rem auto;padding:1.5rem 3rem;border:1px solid rgba(217,189,123,.55);background:rgba(255,255,255,.035)}
+.palo-price small{display:block;font: .7rem Arial,sans-serif;letter-spacing:.18em;color:#c7b78f}
+.palo-price strong{display:block;font: bold clamp(4rem,9vw,7rem) Arial,sans-serif;color:#fff1ca;line-height:1.15}
+.palo-includes{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:left;margin:2rem 0}
+.palo-includes article{padding:1.6rem;border:1px solid rgba(217,189,123,.2);background:rgba(255,255,255,.035)}
+.palo-includes b{color:#e6c985;font:700 .76rem Arial,sans-serif;letter-spacing:.1em}
+.palo-includes p{color:#d5cbb8;line-height:1.7}
+.palo-fine{font-size:.8rem;color:#b8ad98;line-height:1.7;margin-top:1.3rem}
+.palo-origin{background:#e9dfc9;color:#26382e}
+.palo-origin .palo-kicker{color:#8c6735}
+.palo-origin p{color:#4f5c50;max-width:850px}
+.palo-video{width:min(900px,100%);margin:3rem auto 0}
+.palo-video video{width:100%;max-height:540px;background:#101b19}
+.palo-footer{padding:2rem 7vw;text-align:center;color:#a99c81;font: .72rem Arial,sans-serif;letter-spacing:.12em;border-top:1px solid rgba(217,189,123,.15)}
+@media(max-width:800px){.palo-hero{grid-template-columns:1fr;padding:110px 7vw 4rem;min-height:auto}.palo-hero-art{min-height:360px}.palo-hero-art img{max-height:420px}.palo-gallery{grid-template-columns:1fr 1fr}.palo-gallery img,.palo-gallery img:first-child{height:300px}.palo-gallery img:first-child{grid-column:1/-1}.palo-split{grid-template-columns:1fr}.palo-products{grid-template-columns:1fr 1fr}.palo-values{grid-template-columns:1fr}.palo-includes{grid-template-columns:1fr}}
+@media(max-width:520px){.palo-hero h1{font-size:4.3rem}.palo-gallery,.palo-products{grid-template-columns:1fr}.palo-gallery img,.palo-gallery img:first-child{height:310px}.palo-product img{height:270px}}
 </style>
-
-</head><body class="page-palo"><header class="site-header"><a class="brand" href="index.html">BLINKITA<span>living portal</span></a><button class="nav-toggle" aria-label="Meni">☰</button><nav id="mainNav"></nav><div class="language-switch"><a href="../sl/palo-santo.html" class="active">SL</a><span>·</span><a href="../en/palo-santo.html">EN</a></div></header><main>
-<section class="ps-hero"><div class="ps-hero-copy"><div class="eyebrow">BLINKITA SHOP · PREMIUM BOTANICAL RITUAL</div><h1>PALO SANTO</h1><p class="lead">Poznaš ime. Zdaj spoznaj njegovo zgodbo.</p><p class="lead">Sveti les, ki ni nastal v tovarni. Njegova zgodba se začne v naravi — z dežjem, soncem, časom in tihim ritmom drevesa, ki je zaključilo svoj naravni cikel. Prav ta počasnost je del njegove vrednosti.</p><p>BLINKITA Palo Santo spremlja že od leta 2010. V vseh teh letih je postal eden prepoznavnih izdelkov BLINKITA SHOP — danes pa ga postavljamo v drugačen kontekst. Ne kot še en izdelek na polici, temveč kot premium botanični material, čutno izkušnjo in predmet z zgodbo, ki se začne dolgo pred trenutkom, ko ga prižgeš.</p><a class="cta" href="#paket">RAZISKAJ PREMIUM PAKET</a></div><div class="ps-hero-mark"><span>BURsera</span><strong>graveolens</strong><small>holy wood · palo santo</small></div></section>
-<section class="ps-image-band" aria-label="Galerija lesa Palo Santo">
-<figure class="ps-image-card"><img src="../images/palosanto-wood.avif" alt="Izbran les Palo Santo"><figcaption>Naravni les · izbrani kosi</figcaption></figure>
-<figure class="ps-image-card"><img src="../images/palosanto-wood1.avif" alt="Detajl lesa Palo Santo"><figcaption>Dež · sonce · čas</figcaption></figure>
-<figure class="ps-image-card"><img src="../images/palosanto-wood2.avif" alt="Premium les Palo Santo"><figcaption>Les za ritualom</figcaption></figure>
-</section>
-<section class="manifest"><div><div class="eyebrow">01 · KAJ POMENI PREMIUM</div><h2>Premium se začne tam, kjer se začne zgodba.</h2></div><div><p>Pri BLINKITA ne gledamo samo na dišečo palčko. Gledamo les. Njegov izvor. Njegovo zorenje. Njegovo suhost, strukturo, aromo in značaj. In predvsem — pot, po kateri je prišel iz naravnega cikla do tvojega prostora.</p><p>Naša premium izbira temelji na lesu iz <strong>naravno odmrlih vej</strong>. Drevo ni posekano zato, da bi nastal izdelek. Veji je dovoljeno zaključiti svoj naravni cikel. Za premium izbor so posebej pomembni tudi čas sušenja, pogoji zorenja in skrbna selekcija kosov.</p><p>Pri izbranem lesu je pomembno tudi, kako dolgo je bil v stiku z vlago in zemljo. Palo Santo je naraven material in naravni materiali imajo svojo mejo. Zato pri izboru iščemo kose, ki so dovolj suhi, stabilni in primerni za nadaljnjo uporabo — brez potrebe, da bi iz njih izbrisali sled njihovega izvora.</p></div></section>
-<section class="compare"><div class="compare-card"><span>01</span><h3>Ko izvor ni jasen</h3><p>Pri generičnem izdelku pogosto ne poznaš celotne poti lesa: kako je bil pridobljen, koliko časa je zorel, kako je bil sušen in kako je bil shranjen.</p></div><div class="compare-card featured"><span>02</span><h3>BLINKITA Premium standard</h3><p>Izbran naravno odmrli les, pri katerem so pomembni izvor, zorenje, suhost, aroma in značaj posameznega kosa. Premium ni enoten videz. Premium je pozornost do materiala.</p></div><div class="compare-note"><strong>Botanično ime:</strong> <em>Bursera graveolens</em>. Ime “Palo Santo” se uporablja tudi za druge vrste, zato je pri kakovostnem izdelku pomembno vedeti, kaj dejansko kupuješ.</div></section>
-<section class="story"><div class="eyebrow">THE BLINKITA STANDARD</div><h2>Dež. Sonce. Čas. Naravni cikel.</h2><div class="story-grid"><div><b>NE POSEKANO ZARADI IZDELKA</b><p>Naša premium zgodba se začne z naravno odmrlo vejo. Ne z drevesom, posekanim zato, da bi nastal izdelek. To je pomembna razlika v samem izhodišču.</p></div><div><b>NARAVNO ZORENJE IN SUŠENJE</b><p>Les potrebuje čas. Nič pri njem se ne zgodi na ukaz. Zorenje je del njegove zgodbe in vpliva na suhost, značaj ter aromatični izraz materiala.</p></div><div><b>SKRBNA SELEKCIJA MATERIALA</b><p>Premium ni oznaka za vsak kos lesa. Je izbor. Kosi se presojajo glede na suhost, kakovost, aromo, strukturo in namen uporabe. Vsak kos ni enak — in prav v tem je čar naravnega materiala.</p></div><div><b>LES Z ZGODOVINO</b><p>BLINKITA Palo Santo v Sloveniji spremlja že od leta 2010. Zato ga danes ne predstavljamo kot nov trend, temveč kot del zgodbe, ki je z nami že več kot desetletje.</p></div></div></section>
-<section class="ps-mid-image"><img src="../images/palosanto-wood2.avif" alt="Detajl premium lesa Palo Santo"></section>
-<section class="rituals"><div class="eyebrow">02 · VEČ KOT KADILO</div><h2>Ko Palo Santo nehaš gledati samo kot kadilo, se odpre drugačen svet.</h2><p class="section-intro">Palo Santo ima dolgo zgodovino tradicionalnih, ljudskih in obrednih uporab. BLINKITA ga raziskuje skozi več čutov: dim, aromo, les, vodo, ogenj, prostor in osebno namero. Nekatere uporabe izhajajo iz tradicionalnega izročila in jih razumemo kot ritualne prakse, ne kot zdravstvene terapije. Za uživanje uporabljaj izključno material, ki je izrecno namenjen prehranski uporabi.</p><div class="ritual-grid"><article><b>01 · DIM · PROSTOR</b><p>Ko prižgeš Palo Santo, ne prižigaš samo lesa. Ustvariš trenutek. Pustiš, da se razvije njegov značilen dim, nato ogenj ugasneš in prostor za nekaj trenutkov prepustiš aromi. V BLINKITA jeziku je to prag: najprej narediš prostor, potem se odločiš, kaj želiš vanj prinesti.</p></article><article><b>02 · VODA · AROMA</b><p>Voda je eden najbolj zanimivih načinov, kako lahko aromo lesa doživiš drugače. V nekaterih tradicionalnih in osebnih praksah se uporablja Palo Santo za aromatiziranje vode. Če je namen uživanje, mora biti material izrecno primeren in deklariran za prehransko uporabo. Eterično olje je koncentrirana esenca in ni namenjeno pitju.</p></article><article><b>03 · ČAJ · TRADICIJA</b><p>Palo Santo se pojavlja tudi v tradicionalnih pripravah napitkov. Takšne prakse so zanimiv del etnobotanične zgodovine rastline, vendar jih ne predstavljamo kot zdravljenje. Če pripravljaš napitek, uporabi samo izdelek, ki je izrecno namenjen prehranski uporabi.</p></article><article><b>04 · DOM · KROMPIR</b><p>Palo Santo se pojavlja tudi v različnih domačih in ljudskih praksah. Ena od zanimivih uporab je spremljanje shranjevanja pridelkov, kjer aromatičen les postane del vsakdanjega domačega rituala. Če takšno prakso raziskuješ, uporabi čist, ločen kos lesa, namenjen temu namenu.</p></article><article><b>05 · OGLJE · USTNA NEGA</b><p>Zogleneli les ima svojo posebno teksturo in se pojavlja tudi v nekaterih tradicionalnih praksah ustne nege. BLINKITA ga razume kot ljudsko uporabo, ne kot nadomestilo za sodobno zobno nego. Ker je oglje lahko abrazivno, je pri takšni uporabi pomembna nežnost in zmernost.</p></article><article><b>06 · ŽENSKI RITUALI</b><p>Ženski rituali imajo v različnih kulturah dolgo zgodovino. BLINKITA vaginalno parjenje razume kot tradicionalno prakso telesne pozornosti, topline in zavestnega časa zase — ne kot medicinsko zdravljenje. Če se zanj odločiš, naj bo pristop izjemno nežen, brez neposrednega izpostavljanja občutljivih tkiv vročini, dimu ali koncentriranim eteričnim oljem, in nikoli kot nadomestilo za zdravstveno obravnavo.</p></article><article><b>07 · NAMERA · VSAKDAN</b><p>Najpreprostejša uporaba je pogosto najbolj osebna. Prižgeš les. Odpreš okno. Zadihaš. Za nekaj trenutkov ustaviš tempo dneva. Palo Santo lahko postane znak, da se nekaj zaključuje — ali da se nekaj novega šele začenja.</p></article>
-
-
-
-<article><b>08 · VONJ · SPOMIN</b><p>Vonj si zapomni več, kot si mislimo. Določena aroma lahko v trenutku prikliče prostor, človeka, obdobje ali občutek. Palo Santo ima prepoznaven aromatičen značaj, zato lahko sčasoma postane del tvojega osebnega spomina — vonj, ki označi trenutek, prehod ali začetek novega poglavja.</p></article><article><b>09 · LES · OGNJENI RITUAL</b><p>Ogenj spremeni atmosfero v trenutku. Palo Santo lahko postane spremljevalec trenutka, ko nekaj zaključuješ, nekaj počastiš ali preprosto želiš drugačen občutek v prostoru. Uporabi ga na negorljivi podlagi, nikoli brez nadzora, in po koncu preveri, da je popolnoma ugasnjen.</p></article></div></section>
-<section class="ritual-quote"><div class="eyebrow">BLINKITA RITUAL LANGUAGE</div><h2>Očisti prostor. Nato ga napolni z namero.</h2><p>V BLINKITA Palo Santo ni čarobna palčka, ki bi nekaj naredila namesto tebe. Je spremljevalec trenutka. Najprej narediš prostor. Potem izbereš namero. In šele nato pustiš, da vonj, dim in tišina naredijo svoje.</p></section>
-<section class="oil"><div class="oil-copy"><div class="eyebrow">03 · 100% ETERIČNO OLJE</div><h2>Vonj lesa v bolj koncentrirani obliki.</h2><p>Del premium zgodbe je tudi <strong>100% Palo Santo eterično olje</strong>. Olje je koncentriran aromatični izdelek in ni isto kot les. Uporabljaj ga skladno z navodili konkretnega izdelka; ne uživaj ga in ga ne nanašaj nerazredčenega na kožo.</p><div class="oil-tags"><span>100% ESSENTIAL OIL</span><span>PURE AROMA</span><span>CONCENTRATED</span></div></div></section>
-<section class="premium-palo-offer" id="premium-offer">
-
-  <div class="premium-offer-inner">
-
-    <div class="premium-offer-kicker">04 · BLINKITA PREMIUM PALO SANTO</div>
-
-    <div class="premium-offer-badge">LIMITED BLINKITA OFFER</div>
-
-    <h2>THE SACRED WOOD SET</h2>
-
-    <p class="premium-offer-lead">
-      Več Palo Santa. Več esence. Več prostora za ritual.
-    </p>
-
-    <div class="premium-price-box">
-
-      <div class="premium-old-price">
-        REDNA VREDNOST <span>198 €</span>
-      </div>
-
-      <div class="premium-now-label">ZDAJ SAMO</div>
-
-      <div class="premium-now-price">99 €</div>
-
-      <div class="premium-price-sub">
-        BREZPLAČNA POŠTNINA · + DARILO IZ KARIBOV
-      </div>
-
-    </div>
-
-    <div class="premium-hero-line">
-      2× VEČ PALO SANTA. 2× VEČ ESENCE. 1× BLINKITA RITUAL.
-    </div>
-
-    <div class="premium-products">
-
-      <div class="premium-product">
-        <div class="premium-number">01</div>
-        <h3>100 g PREMIUM PALO SANTO</h3>
-        <p>
-          Dve pakiranji po 50 g izbranega Palo Santo lesa,
-          pridobljenega iz naravno odmrlega lesa.
-        </p>
-      </div>
-
-      <div class="premium-product">
-        <div class="premium-number">02</div>
-        <h3>2× 100 % PALO SANTO ETERIČNO OLJE</h3>
-        <p>
-          Dve steklenički koncentrirane aromatične esence
-          za trenutke, ko želiš izrazitejši podpis Palo Santa.
-        </p>
-      </div>
-
-      <div class="premium-product">
-        <div class="premium-number">03</div>
-        <h3>BLINKITA RITUAL GUIDE</h3>
-        <p>
-          Vodnik skozi različne načine, kako les, aromo in
-          namero vključiti v svoj osebni ritual in vsakdan.
-        </p>
-      </div>
-
-      <div class="premium-product premium-gift">
-        <div class="premium-number">04</div>
-        <h3>+ DARILO IZ KARIBOV</h3>
-        <p>
-          Majhno presenečenje iz Karibov, ki ga prejmeš
-          skupaj s svojim BLINKITA paketom.
-        </p>
-      </div>
-
-    </div>
-
-    <div class="premium-bonus">
-
-      <div class="premium-bonus-icon">✦</div>
-
-      <div>
-        <strong>IN ŠE NEKAJ VEČ</strong>
-        <p>
-          Brezplačna poštnina je vključena v ceno.
-          Ti plačaš 99 € — paket pa pride do tebe brez dodatnih stroškov poštnine.
-        </p>
-      </div>
-
-    </div>
-
-    <a
-      class="premium-main-button"
-      href="https://www.paypal.com/ncp/payment/55WC34DV6R7FL"
-      target="_blank"
-      rel="noopener"
-    >
-      DA, ŽELIM THE SACRED WOOD SET →
-    </a>
-
-    <p class="premium-secure-note">
-      Varno plačilo prek PayPala ali s plačilno kartico.
-    </p>
-
-  </div>
-
-</section>
-<section id="paket" class="package"><div class="payment-section"><div class="eyebrow">05 · PLAČILO</div><h2>Izberi način, ki ti ustreza</h2><div class="payment-grid"><a class="payment-card payment-paypal" href="https://www.paypal.com/ncp/payment/55WC34DV6R7FL" target="_blank" rel="noopener"><strong>PAYPAL / PLAČILNA KARTICA</strong><span>Varno plačilo prek PayPala ali s plačilno kartico.</span><em>PLAČAJ / PAY NOW →</em></a><div class="payment-card"><strong>BANČNO NAKAZILO · SLOVENIJA</strong><span><b>Prejemnik:</b> AKADEMIJA ŽIVLJENJA<br>Pod hribom 22, 1000 Ljubljana, Slovenija<br><b>TRR:</b> SI56 1010 0006 0655 938<br><b>Banka:</b> Banka Intesa Sanpaolo d.d.</span><em>Po nakazilu pošlji potrdilo naročila.</em></div></div><p class="payment-note">Za naročilo izberi način plačila. Pri bančnem nakazilu v namen plačila vpiši ime naročnika in izbrani paket.</p></div><a class="cta" href="https://www.paypal.com/ncp/payment/55WC34DV6R7FL" target="_blank" rel="noopener">NAROČI PREMIUM PALO SANTO</a></section>
-<section class="source-note"><div class="eyebrow">BOTANIČNA OPOMBA</div><p><strong>Bursera graveolens</strong> je sprejeta botanična vrsta iz družine Burseraceae. Njeno naravno območje sega od Mehike do severozahodne Venezuele in Peruja. Kew navaja tudi tradicionalne, družbene, materialne in prehranske rabe te vrste.</p><p>Ker se ime “Palo Santo” uporablja za več različnih vrst, je pri kakovostnem izdelku pomembno poznati natančno botanično ime.</p></section>
-
-<section class="origin-responsibility">
-<div class="eyebrow">IZVOR · POT · ODGOVORNOST</div>
-<h2>Izvor · Pot · Odgovornost</h2>
-
-<p>Naš Palo Santo izvira iz <strong>Peruja</strong>, kjer je del tradicionalne in naravne dediščine Južne Amerike. Les se pošilja <strong>iz Slovenije</strong>, od koder potuje do tebe kot skrbno izbran BLINKITA ritualni izdelek.</p>
-
-<p>Pri Palo Santu nam je pomembno, da se njegovo pridobivanje ne spremeni v še eno zgodbo o množični proizvodnji in izkoriščanju naravnih virov. Palo Santo je dragocen prav zato, ker je povezan z živim ekosistemom, tradicijo in ljudmi, ki ga poznajo in varujejo.</p>
-
-<p>Z vsakim nakupom <strong>podpreš trajnosten način oskrbe s Palo Santom in lokalne skupnosti, ki sodelujejo pri njegovem ohranjanju</strong>, namesto modela, v katerem bi velike korporacije zaradi kratkoročnega dobička množično posekale drevesa in izčrpale naravni vir.</p>
-
-<p>Naša želja je preprosta: <strong>da Palo Santo ostane živa dediščina, ne množična surovina.</strong></p>
-
-<p>Zato pri izbiri lesa dajemo prednost odgovornemu izvoru, sledljivosti in načinu pridobivanja, ki spoštuje naravo, lokalno znanje in prihodnost tega svetega lesa.</p>
-
-<div class="origin-flow">
-<span>PERU</span>
-<span>→</span>
-<span>SLOVENIA</span>
-<span>→</span>
-<span>YOUR RITUAL</span>
+</head>
+<body class="palo-page">
+<header class="site-header"><a class="brand" href="index.html">BLINKITA<span>living portal</span></a><button class="nav-toggle" aria-label="Meni">☰</button><nav id="mainNav"></nav><div class="language-switch"><a href="../sl/palo-santo.html" class="active">SL</a><span>·</span><a href="../en/palo-santo.html">EN</a></div></header>
+<main>
+<section class="palo-hero">
+<div>
+<div class="palo-kicker">BLINKITA · BOTANIČNI RITUAL · OD LETA 2010</div>
+<h1>PALO<br>SANTO<em>sveti les</em></h1>
+<p class="lead">Vonj, ki odpre prostor. Les, ki nosi zgodbo. Trenutek, ki pripada samo tebi.</p>
+<p>Obstajajo vonji, ki jih zaznaš. In obstajajo vonji, ki te za hip prestavijo nekam drugam. Palo Santo ima prav to posebno mesto. Topel, lesni, rahlo sladek in smolnat. Kot spomin na ogenj, zemljo in nekaj, česar ne znaš čisto ubesediti.</p>
+<p>BLINKITA ga spremlja že od leta 2010. Danes ti predstavljamo izbran sveti les iz Peruja in 100 % eterično olje v premium ritualni kolekciji.</p>
+<a class="palo-button" href="#sacred-set">ŽELIM SVOJ PALO SANTO RITUAL</a>
+<div class="palo-proof"><span>Izvor Peru</span><span>Izbran naravno odmrli les</span><span>Premium kolekcija BLINKITA</span></div>
 </div>
-
-<div class="origin-values">
-<div><strong>🌿</strong><span>Odgovoren izvor</span></div>
-<div><strong>🌎</strong><span>Spoštovanje izvora</span></div>
-<div><strong>🤝</strong><span>Podpora lokalnim skupnostim</span></div>
+<div class="palo-hero-art"><img src="../images/palosanto-new.png" alt="BLINKITA Premium Palo Santo sveti les"></div>
+</section>
+<section class="palo-section">
+<div class="palo-intro">
+<div class="palo-kicker">BURsera graveolens · PALO SANTO</div>
+<h2>Ko se narava odloči, da je zgodba lesa še daleč od konca.</h2>
+<p>Palo Santo pomeni sveti les. Njegova zgodba se začne v naravnem ciklu drevesa, v soncu, dežju in času. Za naš izbor je pomemben les iz naravno odmrlih vej, ki je zorel in se sušil, preden je prišel v tvoje roke. Vsak kos ima svojo strukturo, svojo barvo in svoj značaj. In prav zato ni videti kot izdelek iz tekočega traku.</p>
+</div>
+<div class="palo-gallery">
+<img src="../images/palosanto-wood.avif" alt="Izbran Palo Santo les">
+<img src="../images/palosanto-wood1.avif" alt="Naravna struktura Palo Santo lesa">
+<img src="../images/palosanto-wood2.avif" alt="Detajl svetega lesa Palo Santo">
 </div>
 </section>
-
-<section class="palo-media-section">
-
-    <div class="palo-section-heading">
-        <span class="eyebrow">BLINKITA PALO SANTO KOLEKCIJA</span>
-        <h2>Les. Olje. Aroma. Ritual.</h2>
-        <p>
-            Spoznaj Palo Santo skozi njegovo bistvo — skozi les, eterično olje, ritual in zgodbo, ki se skriva za njim.
-        </p>
-    </div>
-
-    <div class="palo-wood-gallery">
-
-        <figure class="palo-image-card palo-image-large">
-            <img src="../images/palosanto-wood.avif"
-                 alt="Premium Palo Santo sveti les"
-                 loading="lazy">
-        </figure>
-
-        <figure class="palo-image-card">
-            <img src="../images/palosanto-wood1.avif"
-                 alt="Detajl premium Palo Santo lesa"
-                 loading="lazy">
-        </figure>
-
-        <figure class="palo-image-card">
-            <img src="../images/palosanto-wood2.avif"
-                 alt="Povečan pogled na Palo Santo les"
-                 loading="lazy">
-        </figure>
-
-    </div>
-
-</section>
-
-
-<section class="palo-collection-section">
-
-    <div class="palo-section-heading">
-        <span class="eyebrow">KOLEKCIJA</span>
-        <h2>Palo Santo lahko spoznaš na več načinov — skozi material, aromo, prostor in lastno izkušnjo.</h2>
-    </div>
-
-    <div class="palo-product-grid">
-
-        <article class="palo-product-card">
-            <img src="../images/palosanto-new.png"
-                 alt="Palo Santo"
-                 loading="lazy">
-            <h3>Premium Palo Santo sveti les</h3>
-            <p>
-                Naravno zorel sveti les, izbran zaradi svoje kakovosti,
-                značilne arome in edinstvenega značaja.
-            </p>
-        </article>
-
-        <article class="palo-product-card">
-            <img src="../images/blinkitart-palosantoolje.png"
-                 alt="Palo Santo eterično olje"
-                 loading="lazy">
-            <h3>100 % Palo Santo eterično olje</h3>
-            <p>
-                Koncentriran aromatični izraz Palo Santa.
-            </p>
-        </article>
-
-        <article class="palo-product-card">
-            <img src="../images/BLINKITART-PALOSANTOSPREJ-50ml.png"
-                 alt="Palo Santo sprej"
-                 loading="lazy">
-            <h3>Palo Santo sprej</h3>
-            <p>
-                Praktičen način, kako aromo Palo Santa vneseš
-                v svoj vsakdan.
-            </p>
-        </article>
-
-    </div>
-
-</section>
-
-
-<section class="palo-video-section">
-
-    <div class="palo-video-copy">
-        <span class="eyebrow">PALO SANTO ORAKELJ</span>
-        <h2>Prisluhni lesu.</h2>
-        <p>
-            Za trenutek ne razmišljaj o izdelku. Prisluhni materialu. Opazuj teksturo, gibanje dima, zvok in prostor okoli sebe. Palo Santo lahko postane izkušnja, še preden postane ritual.
-        </p>
-    </div>
-
-    <div class="palo-video-frame">
-        <video controls playsinline preload="metadata">
-            <source src="../images/palosantovideoorakelj.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </div>
-
-</section>
-
-
-<section class="palo-video-section palo-video-secondary">
-
-    <div class="palo-video-copy">
-        <span class="eyebrow">ZGODBA PALO SANTA</span>
-        <h2>Več kot kadilo.</h2>
-        <p>
-            Njegova zgodba se ne začne, ko ga prižgeš. Začne se veliko prej — v drevesu, naravnem ciklu, času, sušenju, aromi in človeku, ki ga nato povabi v svoj prostor.
-        </p>
-    </div>
-
-    <div class="palo-video-frame">
-        <video controls playsinline preload="metadata">
-            <source src="../images/PaloSantoJustice.mp4" type="video/mp4">
-            Your browser does not support video playback.
-        </video>
-    </div>
-
-</section>
-
-
-<section class="palo-instructions-section">
-
-    <div class="palo-section-heading">
-        <span class="eyebrow">BLINKITA RITUALNO ZNANJE</span>
-        <h2>Ritual se nadaljuje tudi onkraj dima.</h2>
-    </div>
-
-    <div class="palo-instructions-grid">
-
-        <img src="../images/BLINKITART-PALOSANTO-SVETILES-NAVODILA3.png"
-             alt="BLINKITA navodila za sveti Palo Santo les"
-             loading="lazy">
-
-        <img src="../images/BLINKITART-PALOSANTO-ETERICNOOLJE-NAVODILA2.png"
-             alt="BLINKITA Palo Santo eterično olje instructions"
-             loading="lazy">
-
-    </div>
-
-</section>
-
-
-<section class="palo-zoom-section">
-
-    <div class="palo-zoom-copy">
-        <span class="eyebrow">SAM LES</span>
-        <h2>Poglej bližje.</h2>
-        <p>
-            Približaj se. Površina, razpoke, vlakna, barva in sled časa so del njegove zgodbe. Premium ni popolnost brez sledi. Premium je material, v katerem lahko še vedno vidiš njegovo naravo.
-        </p>
-    </div>
-
-    <button class="palo-zoom-button"
-            type="button"
-            onclick="openPaloZoom()"
-            aria-label="Open Palo Santo wood image">
-
-        <img src="../images/palosanto-wood2.avif"
-             alt="Povečan pogled na premium Palo Santo les">
-
-        <span>SPOZNAJ LES</span>
-
-    </button>
-
-</section>
-
-
-<div id="paloZoomModal"
-     class="palo-zoom-modal"
-     aria-hidden="true">
-
-    <button class="palo-zoom-close"
-            type="button"
-            onclick="closePaloZoom()"
-            aria-label="Close">
-        ×
-    </button>
-
-    <img src="../images/palosanto-wood2.avif"
-         alt="Premium Palo Santo sveti les enlarged">
-
+<section class="palo-section palo-story">
+<div class="palo-split">
+<div><div class="palo-kicker">ZGODBA, KI JO LAHKO PRIMEŠ V ROKE</div><h2>Ni vsak kos lesa enak. In to je njegova lepota.</h2><p>Ko vzameš Palo Santo v roke, opaziš drobne razlike v teksturi, odtenku in obliki. Ko ga prižgeš, se prostor napolni z značilno aromo, ki jo mnogi povezujejo z občutkom miru, topline in posebnega trenutka zase.</p><p>V BLINKITA izbiramo z mislijo na izvor, naravni cikel, zorenje in kakovost materiala. Naš Palo Santo prihaja iz Peruja, njegova pot do tebe pa vodi prek Slovenije.</p></div>
+<img src="../images/palosanto-wood2.avif" alt="Palo Santo les od blizu">
 </div>
-
-<script>
-
-function openPaloZoom() {
-    const modal = document.getElementById("paloZoomModal");
-    if (!modal) return;
-
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-}
-
-function closePaloZoom() {
-    const modal = document.getElementById("paloZoomModal");
-    if (!modal) return;
-
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-}
-
-document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closePaloZoom();
-    }
-});
-
-document.addEventListener("click", function(event) {
-    const modal = document.getElementById("paloZoomModal");
-
-    if (modal && event.target === modal) {
-        closePaloZoom();
-    }
-});
-
-</script>
-
-<!-- BLINKITA PREMIUM RITUAL -->
-<section class="palo-section-heading">
-  <div class="eyebrow">BLINKITA PREMIUM RITUAL</div>
-  <h2>Les, ki odpira prostor.</h2>
-  <p>Palo Santo je material z močnim značajem. Njegova lepota ni samo v aromi, ampak v celotni izkušnji: v trenutku, ko izbereš kos, ga primeš, prižgeš, ugasneš in pustiš, da prostor za nekaj trenutkov spremeni svoj tempo.</p>
-  <p>BLINKITA ritual se začne preprosto. Ne potrebuješ veliko. Potrebuješ prostor, pozornost in jasno namero. Včasih je prav to dovolj, da se navaden trenutek spremeni v nekaj, česar si boš zapomnila.</p>
+<div class="palo-values">
+<article><b>01 · IZVOR</b><p>Peru. Kraj, kjer ima Palo Santo dolgo tradicijo in posebno mesto v lokalni naravni dediščini.</p></article>
+<article><b>02 · NARAVNI CIKEL</b><p>Izbran les iz naravno odmrlih vej. Drevo ni posekano zato, da bi nastal naš izdelek.</p></article>
+<article><b>03 · ČAS IN IZBOR</b><p>Zorenje, suhost, aroma in značaj lesa so del skrbnega izbora vsake kolekcije.</p></article>
+</div>
 </section>
-
-<section class="palo-section-heading">
-  <div class="eyebrow">THE BLINKITA WAY</div>
-  <h2>Najprej prostor. Potem namera.</h2>
-  <p>Ne gre za to, da bi les naredil nekaj namesto tebe. Gre za zavesten prehod. Zapreš vrata dnevu, odpreš prostor sebi in izbereš, s čim želiš nadaljevati.</p>
-  <p>Dim lahko odide v nekaj minutah. Vonj ostane dlje. Spomin še dlje. In včasih je prav ta majhen obred dovolj, da se nekaj v tebi premakne iz avtomatskega v zavestno.</p>
+<section class="palo-section palo-ritual">
+<div class="palo-kicker">LES · OLJE · OGENJ · NAMERA</div>
+<h2 class="palo-intro" style="max-width:850px">Majhen obred. Velika sprememba v atmosferi.</h2>
+<p>Prižgeš košček lesa, pustiš, da se plamen razvije, nato ga nežno ugasneš in pustiš, da se dim razširi po prostoru. Odpreš okno. Zadihaš. Za nekaj trenutkov se odmakneš od vsega, kar zahteva tvojo pozornost. Palo Santo ne opravi notranjega dela namesto tebe. Lahko pa postane lep začetek trenutka, v katerem se spet srečaš sama s seboj.</p>
+<div class="palo-products">
+<article class="palo-product"><img src="../images/palosanto-new.png" alt="Premium Palo Santo sveti les"><h3>Premium sveti les</h3><p>Izbrani kosi naravno odmrlega lesa z značilno, toplo aromo Palo Santa.</p></article>
+<article class="palo-product"><img src="../images/blinkitart-palosantoolje.png" alt="100 odstotno Palo Santo eterično olje"><h3>100 % eterično olje</h3><p>Koncentrirana aromatična esenca za uporabo skladno z navodili izdelka.</p></article>
+<article class="palo-product"><img src="../images/BLINKITART-PALOSANTOSPREJ-50ml.png" alt="Palo Santo sprej"><h3>Palo Santo sprej</h3><p>Preprost način, da značilno aromo povabiš v svoj vsakdan.</p></article>
+</div>
+<div class="palo-video"><video controls playsinline preload="metadata"><source src="../images/palosantovideoorakelj.mp4" type="video/mp4"></video></div>
 </section>
-
-<section class="palo-section-heading">
-  <div class="eyebrow">THE MATERIAL</div>
-  <h2>Premium ni popolnost. Premium je izvor.</h2>
-  <p>Naravni les ni serijski izdelek. Vsak kos ima drugačno strukturo, drugačno sled časa, drugačen odtenek in drugačen aromatični značaj. To ni napaka. To je dokaz, da je material še vedno živ v svoji zgodbi.</p>
-  <p>Ko izbereš BLINKITA Premium Palo Santo, ne izbiraš samo vonja. Izbiraš način, kako želiš v svoj prostor vnesti košček narave — počasi, zavestno in z občutkom za material.</p>
+<section class="palo-offer" id="sacred-set">
+<div class="palo-offer-inner">
+<div class="palo-kicker">BLINKITA PREMIUM · OMEJENA PONUDBA</div>
+<h2>THE SACRED<br>WOOD SET</h2>
+<p class="palo-offer-lead">Tvoj osebni Palo Santo ritual. Les, esenca in malo karibske čarovnije v enem paketu.</p>
+<div class="palo-price"><small>POSEBNA CENA BLINKITA</small><strong>99 €</strong><small>BREZPLAČNA POŠTNINA · DARILO IZ KARIBOV</small></div>
+<div class="palo-includes">
+<article><b>100 g PREMIUM PALO SANTO LESA</b><p>Dve pakiranji po 50 g izbranega svetega lesa iz naravno odmrlih vej.</p></article>
+<article><b>2 × 100 % PALO SANTO ETERIČNO OLJE</b><p>Dve steklenički koncentrirane aromatične esence.</p></article>
+<article><b>BLINKITA RITUAL GUIDE</b><p>Vodnik za vključitev lesa, arome in namere v tvoj osebni ritual.</p></article>
+<article><b>MAJHNO DARILO IZ KARIBOV</b><p>Presenečenje, ki bo tvojemu paketu dodalo še malo sonca.</p></article>
+</div>
+<a class="palo-button" href="https://www.paypal.com/ncp/payment/55WC34DV6R7FL" target="_blank" rel="noopener">DA, ŽELIM SVOJ SACRED WOOD SET →</a>
+<p class="palo-fine">Varno plačilo prek PayPala ali s plačilno kartico. Brezplačna poštnina je vključena v ceno. Za bančno nakazilo v Sloveniji lahko pišeš na info@blinkita.si.</p>
+</div>
 </section>
-</main><footer>BLINKITA · www.blinkita.si</footer><script src="../js/navigation.js"></script><script src="../js/main.js"></script>
+<section class="palo-section palo-origin">
+<div class="palo-kicker">POT SVETEGA LESA</div>
+<h2>Od Peruja do tvojega prostora.</h2>
+<p>Naš Palo Santo izvira iz Peruja, od koder potuje v Slovenijo in nato do tebe. Pri izbiri dajemo prednost odgovornemu izvoru, naravnemu ciklu lesa in spoštovanju lokalne dediščine. Želimo, da Palo Santo ostane živa dediščina, ne še ena množična surovina.</p>
+<p><strong>Majhna opomba:</strong> eterično olje je koncentrirano. Ne uživaj ga in ga ne nanašaj nerazredčenega na kožo. Pri uporabi lesa vedno poskrbi za negorljivo podlago, prezračevanje in nadzor nad tlečim materialom. Ritual naj bo prijeten tudi za tvoj dom in vse, ki v njem živijo.</p>
+</section>
+</main>
+<footer class="palo-footer">BLINKITA · LIVING WORLD · www.blinkita.si</footer>
+<script src="../js/navigation.js"></script><script src="../js/main.js"></script>
 </body></html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
