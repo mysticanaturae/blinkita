@@ -4,81 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BLINKITA SHOP – Zakladnica živih svetov</title>
-<meta name="description" content="BLINKITA SHOP: sveti les, eterična olja, osebne kozmične knjige, zgodbe in koledarji časa.">
+<meta name="description" content="Vstopi v BLINKITA svet: Palo Santo, osebne kozmične knjige, kozmične zgodbe in Ophiuchus.">
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="../css/portal.css">
 <style>
-:root{--shop-night:#101b19;--shop-deep:#192b25;--shop-gold:#d9bd7b;--shop-cream:#f4ecdc}
+:root{--shop-night:#101b19;--shop-gold:#d9bd7b;--shop-cream:#f4ecdc}
 body.shop-page{margin:0;background:var(--shop-night);color:var(--shop-cream);font-family:Georgia,'Times New Roman',serif}
-.shop-page .site-header{background:rgba(12,24,22,.9);color:var(--shop-cream);border-bottom:1px solid rgba(217,189,123,.2)}
+.shop-page .site-header{background:rgba(12,24,22,.92);color:var(--shop-cream);border-bottom:1px solid rgba(217,189,123,.2)}
 .shop-page .site-header a{color:var(--shop-cream)}
-.shop-hero{min-height:70vh;padding:10vw 8vw 7vw;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 32%,rgba(194,150,82,.22),transparent 36%),linear-gradient(135deg,#101b19,#1c3029 60%,#17221d)}
+.shop-hero{min-height:56vh;padding:9vw 8vw 6vw;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 32%,rgba(194,150,82,.22),transparent 36%),linear-gradient(135deg,#101b19,#1c3029 60%,#17221d)}
 .shop-hero:after{content:"";position:absolute;width:42vw;aspect-ratio:1;border:1px solid rgba(217,189,123,.22);border-radius:50%;right:-7vw;top:10%;box-shadow:0 0 0 30px rgba(217,189,123,.025),0 0 0 70px rgba(217,189,123,.02)}
 .shop-hero-copy{position:relative;z-index:1;max-width:950px}
 .shop-kicker{font:700 .68rem Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--shop-gold)}
-.shop-hero h1{font-size:clamp(4rem,11vw,9rem);line-height:.83;letter-spacing:-.07em;font-weight:400;margin:1.2rem 0}
-.shop-hero h1 em{display:block;font-size:.45em;color:var(--shop-gold);letter-spacing:.01em;margin-top:1rem}
-.shop-hero p{max-width:720px;font-size:clamp(1.15rem,2vw,1.55rem);line-height:1.65;color:#d8d0bd}
-.shop-section{padding:clamp(4rem,8vw,7rem) 7vw}
-.shop-heading{max-width:800px;margin:0 auto 3rem;text-align:center}
-.shop-heading h2{font-size:clamp(2.5rem,5vw,4.7rem);line-height:1.02;font-weight:400;margin:1rem 0}
+.shop-hero h1{font-size:clamp(4rem,11vw,8rem);line-height:.84;letter-spacing:-.07em;font-weight:400;margin:1.2rem 0}
+.shop-hero h1 em{display:block;font-size:.43em;color:var(--shop-gold);letter-spacing:.01em;margin-top:1rem}
+.shop-hero p{max-width:720px;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.65;color:#d8d0bd}
+.shop-section{padding:clamp(3.5rem,7vw,6rem) 6vw 7rem}
+.shop-heading{max-width:850px;margin:0 auto 3rem;text-align:center}
+.shop-heading h2{font-size:clamp(2.4rem,5vw,4.3rem);line-height:1.02;font-weight:400;margin:1rem 0}
 .shop-heading p{line-height:1.8;color:#c8c0ae}
-.shop-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1400px;margin:auto}
-.shop-card{position:relative;display:flex;flex-direction:column;min-height:520px;overflow:hidden;border:1px solid rgba(217,189,123,.22);background:linear-gradient(155deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:var(--shop-cream);text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
-.shop-card:hover{transform:translateY(-7px);border-color:rgba(217,189,123,.7);box-shadow:0 24px 55px rgba(0,0,0,.25)}
-.shop-card-image{height:310px;overflow:hidden;background:#26372e}
-.shop-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s;filter:saturate(.82)}
+.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1500px;margin:auto}
+.shop-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:470px;overflow:hidden;border:1px solid rgba(217,189,123,.25);background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.02));color:var(--shop-cream);text-decoration:none;transition:transform .3s,border-color .3s,box-shadow .3s}
+.shop-card:hover{transform:translateY(-7px);border-color:rgba(217,189,123,.75);box-shadow:0 24px 55px rgba(0,0,0,.28)}
+.shop-card-image{height:270px;overflow:hidden;background:#26372e}
+.shop-card-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s;filter:saturate(.86)}
 .shop-card:hover img{transform:scale(1.045)}
-.shop-card-copy{padding:1.5rem 1.6rem 1.8rem;display:flex;flex-direction:column;flex:1}
-.shop-card .eyebrow{font:700 .62rem Arial,sans-serif;letter-spacing:.2em;color:var(--shop-gold);text-transform:uppercase}
-.shop-card h3{font-size:1.7rem;line-height:1.1;font-weight:400;margin:.8rem 0}
-.shop-card p{font-size:.96rem;line-height:1.7;color:#c9c1b0;margin:0 0 1.5rem}
-.shop-card .shop-link{margin-top:auto;font:700 .68rem Arial,sans-serif;letter-spacing:.15em;color:var(--shop-gold);text-transform:uppercase}
-.shop-feature{background:#e9dfca;color:#24372c}
-.shop-feature .shop-kicker{color:#8c6735}
-.shop-feature .shop-heading p{color:#526052}
-.shop-feature .shop-card{background:#f2ead9;color:#24372c;border-color:rgba(72,90,68,.22)}
-.shop-feature .shop-card p{color:#536052}
-.shop-feature .shop-card .shop-link{color:#8c6735}
-.shop-feature .shop-card-image{background:#d6d4bf}
-.shop-note{text-align:center;padding:4rem 7vw;background:#14231e;border-top:1px solid rgba(217,189,123,.18)}
-.shop-note h2{font-size:clamp(2.2rem,4vw,4rem);font-weight:400;margin:0 0 1rem}
-.shop-note p{max-width:720px;margin:0 auto 1.5rem;color:#c9c1b0;line-height:1.8}
-.shop-button{display:inline-block;padding:15px 25px;border-radius:999px;background:linear-gradient(135deg,#e8d39d,#b38a4b);color:#17221d!important;text-decoration:none;font:700 .7rem Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.shop-footer{padding:2rem 7vw;text-align:center;color:#a99c81;font: .72rem Arial,sans-serif;letter-spacing:.12em;border-top:1px solid rgba(217,189,123,.15)}
-@media(max-width:950px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-card{min-height:470px}.shop-card-image{height:260px}}
-@media(max-width:600px){.shop-hero{min-height:55vh;padding:120px 7vw 4rem}.shop-grid{grid-template-columns:1fr}.shop-card{min-height:0}.shop-card-image{height:300px}}
+.shop-card-copy{padding:1.35rem 1.35rem 1.6rem;display:flex;flex-direction:column;flex:1}
+.shop-card .eyebrow{font:700 .61rem Arial,sans-serif;letter-spacing:.17em;color:var(--shop-gold);text-transform:uppercase}
+.shop-card h3{font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.12;font-weight:400;margin:.8rem 0}
+.shop-card p{font-size:.94rem;line-height:1.7;color:#c9c1b0;margin:0 0 1.4rem}
+.shop-card .shop-link{margin-top:auto;font:700 .66rem Arial,sans-serif;letter-spacing:.13em;color:var(--shop-gold);text-transform:uppercase}
+.shop-footer{padding:2rem 7vw;text-align:center;color:#a99c81;font:.72rem Arial,sans-serif;letter-spacing:.12em;border-top:1px solid rgba(217,189,123,.15)}
+@media(max-width:1100px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-card{min-height:440px}}
+@media(max-width:600px){.shop-hero{min-height:48vh;padding:115px 7vw 3.5rem}.shop-grid{grid-template-columns:1fr}.shop-card{min-height:0}.shop-card-image{height:290px}.shop-section{padding-left:7vw;padding-right:7vw}}
 </style>
 </head>
 <body class="shop-page">
 <header class="site-header"><a class="brand" href="index.html">BLINKITA<span>living portal</span></a><button class="nav-toggle" aria-label="Meni">☰</button><nav id="mainNav"></nav><div class="language-switch"><a href="../sl/shop.html" class="active">SL</a><span>·</span><a href="../en/shop.html">EN</a></div></header>
 <main>
-<section class="shop-hero"><div class="shop-hero-copy"><div class="shop-kicker">BLINKITA · LIVING WORLD · SHOP</div><h1>BLINKITA<br>SHOP<em>zakladnica živih svetov</em></h1><p>Nekatere stvari primeš v roke. Druge odpreš in vstopiš vanje. Tukaj se srečajo sveti les, dišave, osebne kozmične knjige, zgodbe in zemljevidi časa. Vsak predmet ima svojo zgodbo. Vsaka knjiga odpira svoj svet.</p></div></section>
+<section class="shop-hero"><div class="shop-hero-copy"><div class="shop-kicker">BLINKITA · LIVING WORLD · SHOP</div><h1>BLINKITA<br>SHOP<em>zakladnica živih svetov</em></h1><p>Štirje vhodi v štiri različne svetove. Izberi tistega, ki te pokliče: sveti les, osebni kozmični zapis, zgodba, ki povezuje generacije, ali skrivnost trinajstega ozvezdja.</p></div></section>
 <section class="shop-section">
-<div class="shop-heading"><div class="shop-kicker">FIZIČNI IZDELKI · BOTANIČNI RITUALI</div><h2>Kar lahko začutiš.</h2><p>Vonj lesa, dotik naravnega materiala in drobni obredi, ki vsakdanjemu trenutku dodajo globino.</p></div>
+<div class="shop-heading"><div class="shop-kicker">VSTOPI V BLINKITA SVET</div><h2>Vsaka vrata odprejo svojo zgodbo.</h2><p>Od izbranega svetega lesa do osebnih kozmičnih knjig. Tukaj so zbrani štirje svetovi, vsak s svojo potjo.</p></div>
 <div class="shop-grid">
-<a class="shop-card" href="palo-santo.html"><div class="shop-card-image"><img src="../images/palosanto-wood.avif" alt="Premium Palo Santo sveti les"></div><div class="shop-card-copy"><span class="eyebrow">PREMIUM BOTANIČNI RITUAL</span><h3>Palo Santo · sveti les</h3><p>Izbran les iz Peruja, 100 % eterično olje in BLINKITA ritualna kolekcija.</p><span class="shop-link">Vstopi v zgodbo →</span></div></a>
-<a class="shop-card" href="palo-santo.html#sacred-set"><div class="shop-card-image"><img src="../images/blinkitart-palosantoolje.png" alt="Palo Santo eterično olje"></div><div class="shop-card-copy"><span class="eyebrow">THE SACRED WOOD SET</span><h3>Les in esenca</h3><p>Premium komplet svetega lesa, dveh eteričnih olj, ritualnega vodnika in darila iz Karibov.</p><span class="shop-link">Odkrij komplet →</span></div></a>
-<a class="shop-card" href="palo-santo.html"><div class="shop-card-image"><img src="../images/BLINKITART-PALOSANTOSPREJ-50ml.png" alt="Palo Santo aromatični sprej"></div><div class="shop-card-copy"><span class="eyebrow">AROMA ZA VSAKDAN</span><h3>Palo Santo sprej</h3><p>Nežen način, da značilno aromo povabiš v svoj prostor.</p><span class="shop-link">Spoznaj kolekcijo →</span></div></a>
+<a class="shop-card" href="palo-santo.html">
+<div class="shop-card-image"><img src="../images/palosanto-wood.avif" alt="Premium Palo Santo sveti les iz Peruja"></div>
+<div class="shop-card-copy"><span class="eyebrow">PREMIUM BOTANIČNI RITUAL</span><h3>Palo Santo · sveti les</h3><p>Izbran sveti les iz Peruja, 100 % eterično olje in BLINKITA ritualna kolekcija.</p><span class="shop-link">Odkrij Palo Santo →</span></div>
+</a>
+<a class="shop-card" href="https://belize.blinkita.com/sl/ophiuchus.html" target="_blank" rel="noopener">
+<div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Mystical%20Ophiuchus%20Serpent%20Book%20Cover.png" alt="Ophiuchus, Kačenosec, kozmična knjiga"></div>
+<div class="shop-card-copy"><span class="eyebrow">13 OZVEZDIJ EKLIPTIKE</span><h3>Ophiuchus · Kačenosec</h3><p>Raziskovanje trinajstega ozvezdja ekliptike in pogled onkraj znanih astroloških okvirjev.</p><span class="shop-link">Vstopi v skrivnost →</span></div>
+</a>
+<a class="shop-card" href="https://belize.blinkita.com/sl/kozmicne-zgodbe/" target="_blank" rel="noopener">
+<div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Cosmic%20Legacy_%20Tree%20of%20Generations.png" alt="BLINKITA kozmične zgodbe in družinska dediščina"></div>
+<div class="shop-card-copy"><span class="eyebrow">OSEBNE · PARTNERSKE · DRUŽINSKE</span><h3>Kozmične zgodbe</h3><p>Tvoja zgodba, vajina zgodba ali družinska dediščina, zapisana v osebni digitalni knjigi.</p><span class="shop-link">Odkrij kozmične zgodbe →</span></div>
+</a>
+<a class="shop-card" href="https://belize.blinkita.com/sl/kozmicne-knjige.html" target="_blank" rel="noopener">
+<div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Your%20Cosmic%20Blueprint%202027.png" alt="BLINKITA 13 osebne kozmične knjige"></div>
+<div class="shop-card-copy"><span class="eyebrow">BLINKITA 13 · OSEBNI ZAPISI</span><h3>Kozmične knjige</h3><p>Osebni zemljevid, ki poveže tvoje rojstne podatke, 13 ozvezdij in tradicionalni Tzolk’in.</p><span class="shop-link">Izberi svojo knjigo →</span></div>
+</a>
 </div>
 </section>
-<section class="shop-section shop-feature">
-<div class="shop-heading"><div class="shop-kicker">DIGITALNE KNJIGE · OSEBNI KOZMIČNI SVETOVI</div><h2>Kar lahko odpreš. In kar ostane s teboj.</h2><p>Vsaka knjiga je osebno ustvarjen zemljevid. Vsaka zgodba poveže čas, nebo in človeško izkušnjo v nekaj, kar lahko raziskuješ znova in znova.</p></div>
-<div class="shop-grid">
-<a class="shop-card" href="https://belize.blinkita.com/sl/kozmicne-knjige.html" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Your%20Cosmic%20Blueprint%202027.png" alt="BLINKITA osebna kozmična knjiga"></div><div class="shop-card-copy"><span class="eyebrow">BLINKITA 13 · OSEBNE KNJIGE</span><h3>Tvoj kozmični zapis</h3><p>Osebna kozmična knjiga, ki poveže tvoje rojstne podatke, 13 ozvezdij in tradicionalni Tzolk’in.</p><span class="shop-link">Izberi svojo knjigo →</span></div></a>
-<a class="shop-card" href="https://belize.blinkita.com/sl/kozmicne-zgodbe/" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Cosmic%20Legacy_%20Tree%20of%20Generations.png" alt="BLINKITA kozmična družinska zgodba"></div><div class="shop-card-copy"><span class="eyebrow">KOZMIČNE ZGODBE</span><h3>Tvoja zgodba. Vajina zgodba. Družinska dediščina.</h3><p>Osebne, partnerske in družinske kozmične zgodbe, ustvarjene kot digitalna knjiga za spomin in raziskovanje.</p><span class="shop-link">Odkrij kozmične zgodbe →</span></div></a>
-<a class="shop-card" href="https://belize.blinkita.com/sl/ophiuchus.html" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Mystical%20Ophiuchus%20Serpent%20Book%20Cover.png" alt="Ophiuchus kozmična knjiga"></div><div class="shop-card-copy"><span class="eyebrow">13 OZVEZDIJ Ekliptike</span><h3>Ophiuchus · Kačenosec</h3><p>Za radovedne, ki želijo pogledati onkraj znanih astroloških okvirjev in raziskati 13 ozvezdij ekliptike.</p><span class="shop-link">Vstopi v skrivnost →</span></div></a>
-</div>
-</section>
-<section class="shop-section">
-<div class="shop-heading"><div class="shop-kicker">KOLEDARJI · ČAS · OSEBNI ZEMLJEVIDI</div><h2>Čas, ki nosi tvoje ime.</h2><p>Digitalni svetovi, ki jih lahko raziskuješ na zaslonu, natisneš ali se k njim vračaš skozi leto.</p></div>
-<div class="shop-grid">
-<a class="shop-card" href="https://koledar2027.blinkita.si/planetarij.html" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Your%20Cosmic%20Blueprint%202027.png" alt="BLINKITA osebni planetarij in koledar 2027"></div><div class="shop-card-copy"><span class="eyebrow">BLINKITA 13 · 2027</span><h3>Osebni planetarij in koledar</h3><p>Tvoj osebni zemljevid neba, planetarnih premikov in časa za leto 2027.</p><span class="shop-link">Odpri planetarij →</span></div></a>
-<a class="shop-card" href="https://www.blinkita.si/sl/time.html" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/02-majevsko-branje-casa.jpg" alt="BLINKITA Medicina Časa"></div><div class="shop-card-copy"><span class="eyebrow">TRADICIONALNI TZOLK’IN</span><h3>BLINKITA TIME · Medicina Časa</h3><p>Vstop v starodavno znanje 260-dnevnega cikla, 20 znamenj in 13 tonov časa.</p><span class="shop-link">Razišči Medicino Časa →</span></div></a>
-<a class="shop-card" href="https://belize.blinkita.com/sl/index.html" target="_blank" rel="noopener"><div class="shop-card-image"><img src="https://belize.blinkita.com/assets/Mystical%20Christmas%20Zodiac%20by%20the%20Sea.png" alt="BLINKITA Belize digitalna knjižnica"></div><div class="shop-card-copy"><span class="eyebrow">BLINKITA · BELIZE</span><h3>Vstopi v celoten BLINKITA svet</h3><p>Razišči praznično kolekcijo, osebne knjige in digitalne izkušnje na naši Belize strani.</p><span class="shop-link">Odpri BLINKITA Belize →</span></div></a>
-</div>
-</section>
-<section class="shop-note"><div class="shop-kicker">TVOJ NASLEDNJI KORAK</div><h2>Izberi svet, ki te pokliče.</h2><p>Včasih je to vonj svetega lesa. Včasih knjiga, v kateri prvič vidiš svoj čas iz druge perspektive. Dobrodošla v BLINKITA zakladnici.</p><a class="shop-button" href="https://belize.blinkita.com/sl/index.html" target="_blank" rel="noopener">RAZIŠČI BLINKITA BELIZE</a></section>
 </main>
 <footer class="shop-footer">BLINKITA · LIVING WORLD · www.blinkita.si</footer>
 <script src="../js/navigation.js"></script><script src="../js/main.js"></script>
