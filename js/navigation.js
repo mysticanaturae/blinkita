@@ -4,7 +4,7 @@ const basePath = isRoot ? (isEnglish ? '/en/' : '/sl/') : location.pathname.slic
 
 const NAV_ITEMS = isEnglish
     ? [['index.html','Home'],['body.html','Body'],['mind.html','Mind'],['time.html','Time'],['life.html','Life'],['circle.html','Circle'],['sanctuary.html','Sanctuary'],['shop.html','Shop'],['ai.html','AI'],['you.html','YOUNIQUE']]
-    : [['index.html','Domov'],['body.html','Body'],['mind.html','Mind'],['time.html','ČAS̆ČIŠČE'],['life.html','Life'],['circle.html','Circle'],['sanctuary.html','Zatočišče'],['shop.html','Shop'],['ai.html','AI'],['you.html','YOUNIQUE']];
+    : [['index.html','Domov'],['body.html','Body'],['mind.html','Mind'],['time.html','Time'],['life.html','Life'],['circle.html','Circle'],['sanctuary.html','Zatočišče'],['shop.html','Shop'],['ai.html','AI'],['you.html','YOUNIQUE']];
 
 function renderNavigation() {
     const nav = document.getElementById('mainNav');
