@@ -61,6 +61,9 @@ h2 { font-size: 30px; }
 .narrow { max-width: 540px; margin: 0 auto; }
 form { display: grid; gap: 17px; margin-top: 26px; }
 label { display: grid; gap: 8px; font-size: 13px; }
+.legal-consent { display:flex; align-items:flex-start; gap:10px; font-size:12px; line-height:1.65; color:var(--muted); }
+.legal-consent input { width:17px; height:17px; flex:0 0 17px; margin:2px 0 0; padding:0; }
+.legal-consent a { text-decoration:underline; }
 input {
   width: 100%; border: 1px solid #d9ded4; border-radius: 10px;
   padding: 14px; font: inherit; background: #fff;
@@ -120,9 +123,17 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 12px
 <label for="confirm_password">Ponovi geslo
 <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="10" required>
 </label>
+<label class="legal-consent" for="accept-terms">
+<input id="accept-terms" name="accept_terms" type="checkbox" required>
+<span>Strinjam se s <a href="/sl/pravne-informacije.html#podrocje" target="_blank" rel="noopener">Pogoji uporabe BLINKITA</a>.</span>
+</label>
+<label class="legal-consent" for="privacy-acknowledgement">
+<input id="privacy-acknowledgement" name="privacy_acknowledgement" type="checkbox" required>
+<span>Seznanjen/a sem s <a href="/sl/pravne-informacije.html#zasebnost" target="_blank" rel="noopener">Politiko zasebnosti</a> in razumem, kako se obdelujejo podatki mojega računa.</span>
+</label>
 <button type="submit">Ustvari brezplačen račun</button>
 </form>
-<p class="small">Z registracijo se strinjaš, da se podatki uporabijo za ustvarjanje in upravljanje tvojega računa. Pred javnim zagonom dodaj povezavi do pravil zasebnosti in pogojev uporabe.</p>
+<p class="small">Obvestila o novostih in ponudbah niso pogoj za registracijo. Če jih boš želel/a prejemati, se boš lahko nanje ločeno prijavil/a.</p>
 <p class="message" data-younique-message role="status" aria-live="polite" hidden></p>
 <p class="small">Že imaš račun? <a href="/sl/you-login.html">Prijavi se.</a></p>
 </section>
