@@ -17,6 +17,15 @@
 </section>
 <div class="grid">
 <section class="card day"><div class="card-head"><div><span class="pill">ENERGIJA DNEVA</span><h2 id="dayTitle">Koda dneva</h2><p class="muted" id="daySub"></p></div><div class="journey"><div><span class="hint">260-dnevni cikel</span><br><strong id="kin">—</strong></div><div class="progress"><span id="cycleProgress" style="width:1%"></span></div></div></div><div class="signline"><img id="dayToneImg" class="glyph tone hidden" alt="Simbol tona dneva"><img id="daySignImg" class="glyph hidden" alt="Simbol znamenja dneva"><div><div class="code" id="dayCode">—</div><div class="muted" id="dayMeaning"></div></div></div><p id="dayInterpret"></p><div class="actions"><span class="hint">Datum spremeni dnevno kodo in dnevno raziskavo. Osebni in trajni partnerski kodi ostaneta enaki.</span></div></section>
+<section class="card wide" id="sharedBirthProfile" style="margin-bottom:18px">
+<div class="card-head"><div><span class="pill">BLINKITA MULTIVERSE · SKUPNI PROFIL</span><h2>Oseba A · tvoj osebni profil</h2></div></div>
+<p class="muted">Če si prijavljena v BLINKITA račun, se tvoje ime in rojstni datum samodejno preneseta iz MY STAR ORIGIN. Oseba B ostane ločena, da lahko raziskuješ odnos s komerkoli. Rojstne podatke urejaš v MY STAR ORIGIN.</p>
+<p id="sharedProfileStatus" class="hint" role="status" aria-live="polite">Preverjam povezavo z BLINKITA računom …</p>
+<div class="actions">
+<button class="secondary" id="reloadSharedProfile" type="button">Osveži skupni profil</button>
+<a class="secondary" href="you-login.html">Prijava v BLINKITA račun</a>
+<a class="secondary" href="https://koledar2027.blinkita.si/premium/">Odpri MY STAR ORIGIN ↗</a>
+</div></section>
 <section class="card person"><div class="card-head"><div><span class="pill">OSEBNA ENERGIJA</span><h2>Oseba A</h2></div></div><div class="field"><label for="nameA">Ime ali naziv</label><input id="nameA" maxlength="80" placeholder="Npr. Ana"></div><div class="field" style="margin-top:10px"><label for="birthA">Datum rojstva</label><input id="birthA" type="date" required></div><div class="legacy-codes"><select id="toneA"></select><select id="signA"></select></div><div class="signline"><img id="toneImgA" class="glyph tone hidden" alt="Simbol tona osebe A"><img id="signImgA" class="glyph hidden" alt="Simbol znamenja osebe A"><div><div class="code" id="codeA">Čaka na rojstni datum</div><div class="muted" id="meaningA">Vnesi datum rojstva in klikni »Izračunaj energije«.</div></div></div></section>
 <section class="card person"><div class="card-head"><div><span class="pill">OSEBNA ENERGIJA</span><h2>Oseba B</h2></div></div><div class="field"><label for="nameB">Ime ali naziv</label><input id="nameB" maxlength="80" placeholder="Npr. Marko"></div><div class="field" style="margin-top:10px"><label for="birthB">Datum rojstva</label><input id="birthB" type="date" required></div><div class="legacy-codes"><select id="toneB"></select><select id="signB"></select></div><div class="signline"><img id="toneImgB" class="glyph tone hidden" alt="Simbol tona osebe B"><img id="signImgB" class="glyph hidden" alt="Simbol znamenja osebe B"><div><div class="code" id="codeB">Čaka na rojstni datum</div><div class="muted" id="meaningB">Vnesi datum rojstva in klikni »Izračunaj energije«.</div></div></div></section>
 <section class="card wide" style="text-align:center;padding:14px"><button id="calculate" style="min-width:240px">Izračunaj energije ✦</button><p class="hint" id="calculateStatus">Vnesi oba rojstna datuma. Dnevna energija se spreminja samodejno glede na izbrani datum.</p></section>
@@ -28,6 +37,9 @@
 <section class="card wide"><div class="card-head"><div><span class="pill">DNEVNIK IN ZGODOVINA</span><h2>Vrnita se k svojemu zapisu</h2><p class="muted">Vsak datum ima svoj zapis. Shranjevanje ne prepiše drugih dni.</p></div><button class="secondary small" id="clearToday">Počisti obrazec dneva</button></div><div class="twocol"><div><label class="label" for="reflection">Dnevni zapis in refleksija</label><textarea id="reflection" placeholder="Kaj danes opažam v sebi, v drugi osebi in med nama?"></textarea><div class="actions"><button id="save">Shrani današnji zapis</button></div><p id="saveStatus" class="hint" aria-live="polite">Zapisi ostanejo v tem brskalniku.</p><p class="hint">Besedilo se shrani šele, ko izbereš »Shrani današnji zapis«.</p></div><div><div class="journey"><div><span class="hint">Shranjeni dnevi</span><br><strong id="savedCount">0</strong></div><div><span class="hint">Dan cikla</span><br><strong id="journeyKin">—</strong></div></div><div id="history" class="history" style="margin-top:12px"><p class="muted">Za zdaj še ni shranjenih zapisov.</p></div><div id="historyChart" style="margin-top:12px"></div></div></div></section>
 
 </div><footer class="foot">BLINKITA · Sveto partnerstvo · Orodje za osebno refleksijo, pogovor in zavestno raziskovanje odnosa.</footer></main>
+<script src="../js/younique-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/younique-auth.js"></script>
 <script>
 'use strict';
 const SIGNS=[
@@ -92,8 +104,43 @@ function download(filename,text,type){const blob=new Blob([text],{type});const u
 function exportJson(){const state=getState();const key=recordKey($('date').value),old=state.records[key];const rec=currentRecord();rec.profileId=activeProfileId||'current';rec.completed=!!old?.completed;rec.completedAt=old?.completedAt||null;state.records[key]=rec;download('blinkita-partnerstvo-varnostna-kopija.json',JSON.stringify(state,null,2),'application/json;charset=utf-8')}
 function clearToday(){if(!confirm('Počistim trenutni obrazec? Shranjeni zapis ostane nedotaknjen.'))return;$('reflection').value='';RATINGS.forEach((_,i)=>{$('r'+i).value=5;$('rv'+i).textContent='5/10'});safeText('saveStatus','Obrazec je počiščen. Shranjeni zapis ni bil izbrisan.')}
 function runTests(){const out=[];function test(name,fn){try{if(!fn())throw Error('pogoj ni izpolnjen');out.push('PASS · '+name)}catch(e){out.push('FAIL · '+name+' — '+e.message)}}test('Sidro 21. 12. 2012 = 4 Ajaw',()=>{const d=tzolkin(ANCHOR);return d.tone===4&&SIGNS[d.sign].name==='Ajaw'&&d.kin===160});test('Ton se ovije v cikel 1–13',()=>tzolkin('2012-12-20').tone===3&&tzolkin('2012-12-22').tone===5);test('Znamenje se ovije čez Ajaw na Imix',()=>{const d=tzolkin('2012-12-22');return SIGNS[d.sign].name==='Imix'});test('Partnerski primer da ton 4, znamenje 3',()=>{const p=partner({tone:8,sign:6},{tone:9,sign:17});return p.tone===4&&p.sign===3});test('Dnevna skupna koda da ton 3, znamenje 11',()=>{const dp=dailyPartner({tone:4,sign:3},{tone:12,sign:8});return dp.tone===3&&dp.sign===11});test('Sprememba datuma ne spremeni trajne kode',()=>{const p=partner({tone:8,sign:6},{tone:9,sign:17});return JSON.stringify(p)===JSON.stringify(partner({tone:8,sign:6},{tone:9,sign:17}))&&tzolkin('2026-10-09').kin!==tzolkin('2026-10-10').kin});test('Pred in po sidru delujeta',()=>tzolkin('1900-01-01').tone>=1&&tzolkin('2100-01-01').tone<=13);$('testOutput').classList.remove('hidden');$('testOutput').textContent=out.join('\n')+'\n\n'+out.filter(x=>x.startsWith('PASS')).length+'/'+out.length+' uspešnih';}
+async function loadSharedBirthProfile(){
+ const status=$('sharedProfileStatus'),button=$('reloadSharedProfile');
+ if(!status)return;
+ if(button)button.disabled=true;
+ status.textContent='Preverjam shranjeni rojstni profil …';
+ try{
+  if(!window.YOUNIQUE||typeof window.YOUNIQUE.client!=='function')throw new Error('Povezava z BLINKITA računom se ni naložila.');
+  const client=window.YOUNIQUE.client();
+  const {data:{session},error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){status.textContent='Za samodejni prenos se prijavi v svoj BLINKITA račun. Osebo A lahko do takrat vneseš ročno.';return;}
+  const response=await fetch('https://koledar2027.blinkita.si/api/profile',{method:'GET',cache:'no-store',headers:{Accept:'application/json',Authorization:'Bearer '+session.access_token}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Skupnega rojstnega profila trenutno ni mogoče naložiti.');
+  const profile=data.profile;
+  const birthDate=String(profile?.birth_date||'');
+  if(!profile||birthDate.length!==10||Number.isNaN(Date.parse(birthDate+'T00:00:00Z'))){
+   status.textContent='V MY STAR ORIGIN še nimaš shranjenega veljavnega rojstnega profila. Osebo A lahko začasno vneseš ročno.';
+   $('birthA').disabled=false;
+   return;
+  }
+  const profileName=String(profile.profile_name||'').trim();
+  if(profileName)$('nameA').value=profileName;
+  $('birthA').value=birthDate;
+  $('birthA').disabled=true;
+  const energy=tzolkin(birthDate);
+  $('toneA').value=energy.tone;
+  $('signA').value=energy.sign;
+  render(false);
+  status.textContent='Skupni profil je naložen: '+(profileName||'Oseba A')+' · '+birthDate+'. Oseba A uporablja MY STAR ORIGIN; oseba B ostaja neodvisna.';
+ }catch(error){
+  status.textContent=error.message||'Povezava s skupnim profilom trenutno ni na voljo.';
+ }
+ finally{if(button)button.disabled=false;}
+}
 function wire(){$('date').addEventListener('change',()=>render(true));$('calculate').onclick=()=>{const ba=$('birthA').value,bb=$('birthB').value;if(!ba||!bb){safeText('calculateStatus','Za izračun potrebujem oba rojstna datuma.');return}const a=tzolkin(ba),b=tzolkin(bb);$('toneA').value=a.tone;$('signA').value=a.sign;$('toneB').value=b.tone;$('signB').value=b.sign;safeText('calculateStatus',`Izračunano: ${$('nameA').value||'Oseba A'} · ${code(a)} in ${$('nameB').value||'Oseba B'} · ${code(b)}. Skupni kodi se posodobita samodejno.`);render(false)};$('saveProfile').onclick=saveProfile;$('newProfile').onclick=newProfile;$('profileSelect').onchange=()=>{const id=$('profileSelect').value;if(!id){newProfile();return}const s=getState(),p=(s.profiles||[]).find(x=>x.id===id);if(p){activeProfileId=id;applyProfile(p);safeText('profileStatus',`Naložen odnos: ${p.label}`)}};['toneA','signA','toneB','signB'].forEach(id=>$(id).addEventListener('change',render));['nameA','nameB'].forEach(id=>$(id).addEventListener('change',()=>{const s=getState();s.people={nameA:$('nameA').value,nameB:$('nameB').value,personA:personCode('A'),personB:personCode('B')};setState(s);render()}));$('prev').onclick=()=>shiftDate(-1);$('next').onclick=()=>shiftDate(1);$('today').onclick=()=>{$('date').value=new Date().toLocaleDateString('en-CA');render(true)};$('save').onclick=saveRecord;$('markComplete').onclick=toggleComplete;$('exportTxt').onclick=exportText;$('exportJson').onclick=exportJson;$('print').onclick=()=>window.print();$('clearToday').onclick=clearToday;}
 function shiftDate(n){const d=new Date($('date').value+'T12:00:00');d.setDate(d.getDate()+n);$('date').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');render(true)}
-fillSelects();buildRatings();const initial=getState();if(initial.people){$('nameA').value=initial.people.nameA||'';$('nameB').value=initial.people.nameB||'';$('birthA').value=initial.people.birthA||'';$('birthB').value=initial.people.birthB||'';if(initial.people.birthA){const a=tzolkin(initial.people.birthA);$('toneA').value=a.tone;$('signA').value=a.sign}else if(initial.people.personA){$('toneA').value=initial.people.personA.tone;$('signA').value=initial.people.personA.sign}if(initial.people.birthB){const b=tzolkin(initial.people.birthB);$('toneB').value=b.tone;$('signB').value=b.sign}else if(initial.people.personB){$('toneB').value=initial.people.personB.tone;$('signB').value=initial.people.personB.sign}}if(initial.activeProfileId&&(initial.profiles||[]).some(p=>p.id===initial.activeProfileId)){activeProfileId=initial.activeProfileId;const prof=initial.profiles.find(p=>p.id===activeProfileId);if(prof)applyProfile(prof)}wire();refreshProfiles();if(activeProfileId)$('profileSelect').value=activeProfileId;render(true);
+fillSelects();buildRatings();const initial=getState();if(initial.people){$('nameA').value=initial.people.nameA||'';$('nameB').value=initial.people.nameB||'';$('birthA').value=initial.people.birthA||'';$('birthB').value=initial.people.birthB||'';if(initial.people.birthA){const a=tzolkin(initial.people.birthA);$('toneA').value=a.tone;$('signA').value=a.sign}else if(initial.people.personA){$('toneA').value=initial.people.personA.tone;$('signA').value=initial.people.personA.sign}if(initial.people.birthB){const b=tzolkin(initial.people.birthB);$('toneB').value=b.tone;$('signB').value=b.sign}else if(initial.people.personB){$('toneB').value=initial.people.personB.tone;$('signB').value=initial.people.personB.sign}}if(initial.activeProfileId&&(initial.profiles||[]).some(p=>p.id===initial.activeProfileId)){activeProfileId=initial.activeProfileId;const prof=initial.profiles.find(p=>p.id===activeProfileId);if(prof)applyProfile(prof)}wire();refreshProfiles();if(activeProfileId)$('profileSelect').value=activeProfileId;render(true);loadSharedBirthProfile();$('reloadSharedProfile').addEventListener('click',loadSharedBirthProfile);
 </script></body></html>
 
