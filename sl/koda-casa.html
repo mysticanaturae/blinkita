@@ -159,6 +159,18 @@ footer strong{letter-spacing:.16em;color:var(--sea);font:700 .78rem Arial,sans-s
     </div>
   </section>
 
+  <section class="panel" id="sharedBirthProfile">
+    <div class="section-kicker">BLINKITA MULTIVERSE · SKUPNI PROFIL</div>
+    <h2>Moj shranjeni rojstni profil</h2>
+    <p class="intro">Koda Časa lahko uporabi rojstne podatke, ki si jih že shranila v MY STAR ORIGIN. Tako ti jih ni treba vnašati znova. Spremembe rojstnih podatkov urejaš v svojem osrednjem profilu.</p>
+    <p class="bodycopy" id="sharedProfileStatus" role="status" aria-live="polite">Preverjam povezavo z BLINKITA računom …</p>
+    <div class="actions">
+      <button class="btn secondary" id="reloadSharedProfile" type="button">OSVEŽI SKUPNI PROFIL</button>
+      <a class="btn secondary" href="../you-login.html">PRIJAVA V BLINKITA RAČUN</a>
+      <a class="btn secondary" href="https://koledar2027.blinkita.si/premium/">ODPRI MY STAR ORIGIN ↗</a>
+    </div>
+  </section>
+
   <section class="panel" id="entry">
     <div class="section-kicker">Tvoja osebna časovna matrika</div>
     <h2>Moja osebna Koda Časa</h2>
@@ -316,6 +328,9 @@ footer strong{letter-spacing:.16em;color:var(--sea);font:700 .78rem Arial,sans-s
   <p>Osebnostni opisi so izhodišča za refleksijo, ne diagnoze ali nespremenljive napovedi.</p>
 </footer>
 
+<script src="../js/younique-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/younique-auth.js"></script>
 <script src="../js/tzolkin.js"></script>
 <script>
 (function(){
@@ -706,6 +721,48 @@ $("resetForm").addEventListener("click",function(){
   currentProfile=null;currentCode=null;
   hideNotice("formError");
 });
+async function loadSharedBirthProfile(){
+  const status=$("sharedProfileStatus");
+  const button=$("reloadSharedProfile");
+  if(!status)return;
+  if(button)button.disabled=true;
+  status.textContent="Preverjam shranjeni rojstni profil …";
+  try{
+    if(!window.YOUNIQUE||typeof window.YOUNIQUE.client!=="function"){
+      throw new Error("Povezava z BLINKITA računom se ni naložila.");
+    }
+    const client=window.YOUNIQUE.client();
+    const {data:{session},error:sessionError}=await client.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!session){
+      status.textContent="Za samodejni prenos se prijavi v svoj BLINKITA račun. Če si že prijavljena, osveži stran.";
+      return;
+    }
+    const response=await fetch("https://koledar2027.blinkita.si/api/profile",{
+      method:"GET",
+      cache:"no-store",
+      headers:{Accept:"application/json",Authorization:"Bearer "+session.access_token}
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"Skupnega rojstnega profila trenutno ni mogoče naložiti.");
+    const profile=data.profile;
+    if(!profile||!validateDate(profile.birth_date)){
+      status.textContent="V MY STAR ORIGIN še nimaš shranjenega veljavnega rojstnega profila. Ustvari ga v svojem osebnem prostoru.";
+      return;
+    }
+    const name=String(profile.profile_name||"Moj rojstni profil").trim();
+    $("personName").value=name;
+    $("birthDate").value=profile.birth_date;
+    renderBirth(name,profile.birth_date);
+    status.textContent="Skupni profil je naložen: "+name+" · "+formatDate(profile.birth_date)+". Koda Časa uporablja isti rojstni datum kot MY STAR ORIGIN.";
+  }catch(error){
+    status.textContent=error.message||"Povezava s skupnim profilom trenutno ni na voljo.";
+  }finally{
+    if(button)button.disabled=false;
+  }
+}
+$("reloadSharedProfile").addEventListener("click",loadSharedBirthProfile);
+
 $("todayDate").value=isoToday();
 $("todayDate").addEventListener("change",function(){
   try{renderDaily();}
@@ -727,6 +784,7 @@ $("profileList").addEventListener("click",function(event){
 try{
   renderDaily();
   renderProfiles();
+  loadSharedBirthProfile();
 }catch(error){
   setNotice("formError",error.message||"Koledarskega motorja ni bilo mogoče zagnati.");
 }
