@@ -130,7 +130,7 @@ async function loadSharedBirthProfile(){
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error||'Skupnega rojstnega profila trenutno ni mogoče naložiti.');
   const profile=data.profile;
-  if(!profile||!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(profile.birth_date||''))){status.textContent='V MY STAR ORIGIN še nimaš shranjenega veljavnega rojstnega profila. Ustvari ga v svojem osebnem prostoru.';return;}
+  if(!profile||String(profile.birth_date||'').length!==10||Number.isNaN(Date.parse(String(profile.birth_date)+'T00:00:00Z'))){status.textContent='V MY STAR ORIGIN še nimaš shranjenega veljavnega rojstnega profila. Ustvari ga v svojem osebnem prostoru.';return;}
   const name=String(profile.profile_name||'Moj rojstni profil').trim();
   document.querySelector('#birthInput').value=profile.birth_date;
   document.querySelector('#bookBirth').value=profile.birth_date;
