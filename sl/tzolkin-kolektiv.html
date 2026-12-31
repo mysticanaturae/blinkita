@@ -104,7 +104,7 @@ footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:2
     height: 34px;
   }
 }
-</style>
+.shared-profile-panel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(220px,.8fr);gap:16px 24px;align-items:center;background:linear-gradient(135deg,#fffdf8,#eaf7f2);border-color:var(--mint)}.shared-profile-panel h2{margin:9px 0;color:var(--deep)}.shared-profile-panel p{line-height:1.6;color:var(--muted)}.shared-profile-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center}.shared-profile-controls p{width:100%;margin:0;font-size:13px}.shared-profile-controls a{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:999px;color:var(--deep);text-decoration:none;font:13px Arial,sans-serif}.shared-profile-energy{grid-column:1/-1;padding:14px 17px;border-radius:14px;background:#ffffffb8;border:1px solid var(--line);display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.shared-profile-energy span,.shared-profile-energy small{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--muted)}.shared-profile-energy strong{font-size:23px;color:var(--deep)}.member.shared-owner{border:1px solid var(--gold);background:#fffdf6}.member.shared-owner .memberhead strong:after{content:' · SKUPNI PROFIL';font:600 10px Arial,sans-serif;letter-spacing:1px;color:var(--sea)}.member.shared-owner input:disabled{opacity:.8;background:#f4f6f1}@media(max-width:700px){.shared-profile-panel{grid-template-columns:1fr}.shared-profile-energy{grid-column:auto}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -113,6 +113,25 @@ footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:2
  <h1>Tzolk'in Kolektiv</h1>
  <p>Raziskuj skupno simbolno kodo družine, ekipe, podjetja ali skupnosti. Vsak član prispeva svojo osebno rojstno kodo, kolektiv pa skozi dnevno energijo dobi novo izhodišče za skupno refleksijo.</p>
 </header>
+
+<section class="card shared-profile-panel" id="sharedBirthProfile" aria-labelledby="sharedBirthTitle">
+ <div>
+  <span class="pill">BLINKITA MULTIVERSE · SKUPNI PROFIL</span>
+  <h2 id="sharedBirthTitle">Ustvarjalec kolektiva · tvoj rojstni profil</h2>
+  <p>Ko si prijavljena, se tvoj rojstni profil iz MY STAR ORIGIN samodejno doda med člane izbranega kolektiva. Ostali člani in njihovi rojstni podatki ostanejo ločeni. Skupni profil urejaš v MY STAR ORIGIN.</p>
+ </div>
+ <div class="shared-profile-controls">
+  <p id="sharedProfileStatus" role="status" aria-live="polite">Preverjam povezavo s tvojim BLINKITA profilom …</p>
+  <button id="reloadSharedProfile" class="secondary" type="button">Osveži skupni profil</button>
+  <a href="you-login.html">Prijava v BLINKITA račun</a>
+  <a href="https://koledar2027.blinkita.si/premium/">Odpri MY STAR ORIGIN ↗</a>
+ </div>
+ <div class="shared-profile-energy" aria-live="polite">
+  <span>TVoj ROJSTNI PEČAT</span>
+  <strong id="sharedBirthEnergy">—</strong>
+  <small id="sharedBirthMeaning">Osebni profil še ni naložen.</small>
+ </div>
+</section>
 
 <section class="card today-energy">
  <span class="pill">DANAŠNJA TZOLK'IN ENERGIJA</span>
@@ -184,6 +203,9 @@ footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:2
 <footer>BLINKITA · Tzolk'in Kolektiv · Orodje za skupno refleksijo</footer>
 </div>
 
+<script src="../js/younique-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/younique-auth.js"></script>
 <script>
 const SIGNS=[
  {name:"Imix / Imox",sl:"Krokodil oziroma prvobitna voda",theme:"Voda, izvor, življenjska osnova in pogoji, iz katerih se lahko razvija skupnost. Za kolektiv je to priložnost za pregled temeljev, virov in tega, kar skupino dejansko hrani.",question:"Na katerih temeljih gradimo in kaj mora biti dovolj dobro oskrbljeno, da lahko naš kolektiv zdravo deluje?",practice:"Skupaj preglejmo tri temelje našega delovanja: ljudi, vire in skupni namen. Izberimo en temelj, ki potrebuje več pozornosti, in določimo konkreten naslednji korak."},
@@ -228,6 +250,7 @@ const ANCHOR='2012-12-21';
 let profiles={};
 let activeProfileId='';
 let memberSequence=0;
+let sharedBirthProfile=null;
 
 function mod(n,m){return ((n%m)+m)%m}
 function dateOrdinal(s){const [y,m,d]=s.split('-').map(Number);return Math.floor(Date.UTC(y,m-1,d)/86400000)}
@@ -315,21 +338,22 @@ function renderMembers(){
  const host=$('members');host.innerHTML='';
  const p=current();
  p.members.forEach((m,i)=>{
-  const card=document.createElement('div');card.className='member';
+  const isShared=!!m._blinkitaSharedProfileOwner;
+  const card=document.createElement('div');card.className='member'+(isShared?' shared-owner':'');
   const head=document.createElement('div');head.className='memberhead';
-  const title=document.createElement('strong');title.textContent=`Član ${i+1}`;
+  const title=document.createElement('strong');title.textContent=isShared?'Tvoj BLINKITA profil':`Član ${i+1}`;
   const remove=document.createElement('button');remove.className='danger';remove.textContent='Odstrani';
-  remove.disabled=p.members.length<=1;
+  remove.disabled=isShared||p.members.length<=1;
   remove.addEventListener('click',()=>{p.members.splice(i,1);renderMembers();calculateAll();});
   head.append(title,remove);
   const fields=document.createElement('div');fields.className='fields';
   const nameWrap=document.createElement('div'),dateWrap=document.createElement('div');
   const nl=document.createElement('label');nl.textContent='Ime člana';
-  const ni=document.createElement('input');ni.value=m.name||'';ni.placeholder='Ime ali oznaka';ni.setAttribute('aria-label',`Ime člana ${i+1}`);
+  const ni=document.createElement('input');ni.value=m.name||'';ni.placeholder='Ime ali oznaka';ni.setAttribute('aria-label',`Ime člana ${i+1}`);ni.disabled=isShared;
   ni.addEventListener('input',()=>{m.name=ni.value;});
   nameWrap.append(nl,ni);
   const dl=document.createElement('label');dl.textContent='Datum rojstva';
-  const di=document.createElement('input');di.type='date';di.value=m.birth||'';di.setAttribute('aria-label',`Datum rojstva člana ${i+1}`);
+  const di=document.createElement('input');di.type='date';di.value=m.birth||'';di.setAttribute('aria-label',`Datum rojstva člana ${i+1}`);di.disabled=isShared;
   di.addEventListener('change',()=>{m.birth=di.value;result.innerHTML=m.birth?miniCodeHTML(tzolkin(m.birth)):'Vnesi datum rojstva';calculateAll();});
   dateWrap.append(dl,di);
   const result=document.createElement('div');result.className='member-result';
@@ -388,11 +412,46 @@ function renderDaily(base){
  const key=`${activeProfileId}|${date}`;
  $('reflection').value=current().reflections[key]||'';
 }
+function applySharedProfileToCurrentCollective(){
+ if(!sharedBirthProfile||!sharedBirthProfile.birth_date)return false;
+ const p=current();if(!p)return false;
+ let owner=p.members.find(m=>m&&m._blinkitaSharedProfileOwner);
+ if(!owner){owner={_blinkitaSharedProfileOwner:true,name:'',birth:''};p.members.unshift(owner);}
+ owner.name=String(sharedBirthProfile.profile_name||'Moj profil').trim()||'Moj profil';
+ owner.birth=String(sharedBirthProfile.birth_date);
+ renderMembers();calculateAll();persist();
+ return true;
+}
+async function loadSharedBirthProfile(){
+ const status=$('sharedProfileStatus'),button=$('reloadSharedProfile');
+ if(button)button.disabled=true;
+ status.textContent='Preverjam shranjeni rojstni profil …';
+ try{
+  if(!window.YOUNIQUE||typeof window.YOUNIQUE.client!=='function')throw new Error('Povezava z BLINKITA računom se ni naložila.');
+  const client=window.YOUNIQUE.client();
+  const {data:{session},error:sessionError}=await client.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){sharedBirthProfile=null;status.textContent='Za samodejno dodajanje ustvarjalca se prijavi v BLINKITA račun. Kolektiv lahko še naprej urejaš ročno.';$('sharedBirthEnergy').textContent='—';$('sharedBirthMeaning').textContent='Osebni profil še ni povezan.';return}
+  const response=await fetch('https://koledar2027.blinkita.si/api/profile',{method:'GET',cache:'no-store',headers:{Accept:'application/json',Authorization:'Bearer '+session.access_token}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'Skupnega rojstnega profila trenutno ni mogoče naložiti.');
+  const profile=data.profile,birthDate=String(profile?.birth_date||'');
+  if(!profile||birthDate.length!==10||Number.isNaN(Date.parse(birthDate+'T00:00:00Z'))){sharedBirthProfile=null;status.textContent='V MY STAR ORIGIN še nimaš shranjenega veljavnega rojstnega profila. Člane lahko dodajaš ročno.';$('sharedBirthEnergy').textContent='—';$('sharedBirthMeaning').textContent='Osebni profil še ni povezan.';return}
+  sharedBirthProfile=profile;
+  const own=tzolkin(birthDate);
+  $('sharedBirthEnergy').textContent=code(own);
+  $('sharedBirthMeaning').textContent=signName(own)+' · rojstni profil iz MY STAR ORIGIN';
+  const added=applySharedProfileToCurrentCollective();
+  const name=String(profile.profile_name||'').trim();
+  status.textContent=(added?'Tvoj profil je dodan v izbrani kolektiv':'Skupni profil je povezan')+(name?' · '+name:'')+'. Drugi člani ostajajo ločeni; rojstne podatke urejaš v MY STAR ORIGIN.';
+ }catch(error){status.textContent=error.message||'Povezava s skupnim profilom trenutno ni na voljo.'}
+ finally{if(button)button.disabled=false}
+}
 function syncProfile(){
  const p=current();
  $('collectiveName').value=p.name||'';
  $('collectiveType').value=p.type||'Družina';
- renderMembers();calculateAll();refreshProfileSelect();
+ renderMembers();calculateAll();refreshProfileSelect();if(sharedBirthProfile)applySharedProfileToCurrentCollective();
 }
 function download(name,text,type){
  const blob=new Blob([text],{type});
@@ -442,6 +501,8 @@ loadAll();
 $('dayDate').value=new Date().toISOString().slice(0,10);
 syncProfile();
 renderTodayEnergy();
+loadSharedBirthProfile();
+$('reloadSharedProfile').addEventListener('click',loadSharedBirthProfile);
 </script>
 </body>
 </html>
